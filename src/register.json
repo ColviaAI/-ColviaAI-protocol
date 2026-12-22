@@ -1,0 +1,11 @@
+{
+  "_note": "Single source of every external fact. state: stated | absent | unconfirmed. Absent and unconfirmed records render inert (no href, no copy, no fetch).",
+  "site":   { "state": "stated", "value": "colvia.xyz", "url": "https://colvia.xyz" },
+  "chain":  { "state": "stated", "value": "Solana", "cluster": "mainnet" },
+  "rpc":    { "state": "stated", "url": "https://solana-rpc.publicnode.com" },
+  "market": { "state": "stated", "url": "https://api.dexscreener.com" },
+  "pump":   { "state": "stated", "url": "https://frontend-api.pump.fun" },
+  "ca":     { "state": "absent", "value": null },
+  "x":      { "state": "absent", "url": null },
+  "github": { "state": "absent", "url": null }
+}

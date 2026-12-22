@@ -1,0 +1,64 @@
+/* ---------- Page depth: drifting mesh + grain ---------- */
+.bg-mesh { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; contain: strict; }
+.bg-mesh i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.28; will-change: transform; }
+.bg-mesh i:nth-child(1) { width: 560px; height: 560px; left: -10%; top: 30%; background: radial-gradient(circle, var(--c-accent-2), transparent 70%); animation: bgDriftA 48s ease-in-out infinite alternate; }
+.bg-mesh i:nth-child(2) { width: 480px; height: 480px; right: -8%; top: 55%; background: radial-gradient(circle, var(--c-accent), transparent 70%); animation: bgDriftB 56s ease-in-out infinite alternate; }
+@keyframes bgDriftA { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(160px, -120px, 0); } }
+@keyframes bgDriftB { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-180px, 100px, 0); } }
+body::after { content: ''; position: fixed; inset: 0; z-index: 900; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* ---------- Hero canvas ---------- */
+.hero-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; display: block; }
+
+/* ---------- Intro sequence (class `intro` set by a head script, removed by JS or by skip; finite animations, never blocks) ---------- */
+.iw { display: inline-block; }
+.hero-title > span .iw { color: var(--c-accent); background-image: linear-gradient(90deg, var(--c-accent) 0%, var(--c-accent-mid) 28%, var(--c-accent-2) 50%, var(--c-accent-mid) 72%, var(--c-accent) 100%); background-size: 200% auto; background-repeat: repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: titleShimmer 9s linear infinite; }
+.hero-title > span:has(.iw) { background: none; -webkit-text-fill-color: initial; animation: none; }
+.intro .iw { animation: wordIn 0.55s var(--ease-spring) both; animation-delay: calc(var(--w, 0) * 55ms + 120ms); }
+.intro .hero-title > span .iw { animation: wordIn 0.55s var(--ease-spring) both, titleShimmer 9s linear infinite; animation-delay: calc(var(--w, 0) * 55ms + 120ms), 0s; }
+@keyframes wordIn { from { opacity: 0; transform: translateY(0.6em) scale(0.96); } to { opacity: 1; transform: none; } }
+.intro .layer-logo img { animation: logoIn 0.9s var(--ease-spring) both, floaty 6s ease-in-out 0.9s infinite; }
+@keyframes logoIn { from { opacity: 0; transform: scale(0.55) rotate(-14deg); } to { opacity: 1; transform: none; } }
+.intro .mesh { animation: meshSettle 1.2s var(--ease-out) both; }
+@keyframes meshSettle { from { opacity: 0; transform: scale(1.15); } to { opacity: 1; transform: none; } }
+
+/* ---------- Cursor glow (fine pointers only) ---------- */
+.cursor-glow { position: fixed; left: 0; top: 0; z-index: 800; width: 360px; height: 360px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, color-mix(in srgb, var(--c-accent) 16%, transparent), transparent 65%); transition: opacity 0.3s ease; will-change: transform; }
+.cursor-glow.on { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .cursor-glow { display: none; } }
+
+/* ---------- Animated gradient borders ---------- */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.gb { position: relative; }
+.gb::before { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px; pointer-events: none; background: conic-gradient(from var(--ang), var(--c-accent), var(--c-accent-2), transparent 30%, transparent 62%, var(--c-accent-mid), var(--c-accent)); -webkit-mask: linear-gradient(var(--c-text) 0 0) content-box, linear-gradient(var(--c-text) 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: gbSpin 5s linear infinite; }
+@keyframes gbSpin { to { --ang: 360deg; } }
+.ca-gb { border-radius: var(--radius-md); }
+.ca-gb .ca { border-color: transparent; }
+
+/* ---------- Pause anything off-screen ---------- */
+.off, .off *, .off::before, .off::after { animation-play-state: paused !important; }
+
+/* ---------- Micro-interactions ---------- */
+.btn:active:not([disabled]) { transform: scale(0.96) !important; transition-duration: 0.06s; }
+.social:active, .soc-card:active, .faq-q:active { transform: scale(0.97); }
+.ca.is-copied .ca-act svg { animation: copyPop 0.45s var(--ease-spring); }
+@keyframes copyPop { 0% { transform: scale(0.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.arrow svg { transition: transform 0.3s var(--ease-spring); }
+.card:hover .arrow svg { transform: translate(2px, -2px); }
+.feat-icon svg { transition: transform 0.4s var(--ease-spring); }
+.feat:hover .feat-icon svg { transform: rotate(-8deg) scale(1.15); }
+
+/* ---------- Reduced motion: every effect off, instant states ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow, .bg-mesh { display: none; }
+  .band { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .band-track { transform: none; }
+  .band-item[data-dup] { display: none; }
+  .bands { transform: none; }
+  .gb::before { animation: none; --ang: 120deg; }
+  .iw, .layer-logo img { animation: none; opacity: 1; transform: none; }
+  .fcard { transform: none !important; }
+  .faq-a, .faq-a > div, .faq-q svg { transition: none; }
+  .sec-title .w > span { transform: none !important; transition: none !important; }
+  .how-line line { stroke-dashoffset: 0 !important; }
+}

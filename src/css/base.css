@@ -1,0 +1,67 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 150px; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  color: var(--c-text-body); font: 400 var(--text-base)/1.55 var(--font-sans);
+  background:
+    radial-gradient(ellipse 800px 600px at 50% 0%, color-mix(in srgb, var(--c-accent) 6%, transparent), transparent 70%),
+    radial-gradient(ellipse 600px 400px at 80% 100%, color-mix(in srgb, var(--c-accent-2) 5%, transparent), transparent 70%),
+    var(--c-bg);
+  background-attachment: fixed; overflow-x: hidden;
+}
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-sans); letter-spacing: -0.01em; color: var(--c-text); }
+p { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.wrap { width: min(100% - 32px, var(--container)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+main { flex: 1; animation: pageIn 0.3s ease-out; overflow-x: clip; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 400; padding: 10px 14px; background: var(--c-bg-deep); color: var(--c-text); border-radius: var(--radius-sm); }
+.skip:focus { top: 8px; }
+
+/* Scroll progress — fixed top */
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 500; pointer-events: none; }
+.progress > i { display: block; height: 100%; width: 100%; background: var(--grad-brand); transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 0 12px var(--accent-glow); }
+
+/* Reveal (spring-driven by JS; visible by default without JS) */
+.js-motion [data-reveal] { opacity: 0; transform: translateY(24px); }
+
+/* Spotlight hover */
+.spot { position: relative; isolation: isolate; }
+.spot::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c-accent) 14%, transparent), transparent 70%);
+  opacity: 0; transition: opacity var(--t-base);
+}
+.spot:hover::after { opacity: 1; }
+.spot > * { position: relative; z-index: 1; }
+
+/* Skeleton */
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.sk { display: block; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--surface) 25%, var(--surface-strong) 50%, var(--surface) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; font-size: var(--text-base); font-weight: 600; border: 1px solid transparent; border-radius: var(--radius-sm); text-decoration: none; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+.btn-primary { background: var(--grad-brand); color: var(--c-bg); box-shadow: 0 0 0 0 var(--accent-glow); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 28px var(--accent-glow); }
+.btn-ghost { border-color: var(--border-hover); color: var(--c-text); background: var(--surface); }
+.btn-ghost:hover { background: var(--surface-hover); border-color: var(--c-accent); }
+
+/* Status pill + live dot */
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: var(--radius-full); border: 1px solid var(--border-hover); background: var(--surface); font-size: var(--text-sm); font-weight: 600; color: var(--c-text); white-space: nowrap; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-accent); animation: livePulse 2s ease-in-out infinite; }
+@keyframes livePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-accent) 50%, transparent); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-accent) 0%, transparent); }
+}
+
+/* Letter tile fallback + logos */
+.logo-box { position: relative; width: 36px; height: 36px; flex: none; border-radius: var(--radius-md); overflow: hidden; background: var(--surface-strong); display: grid; place-items: center; }
+.logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.logo-box.is-brand img { object-fit: contain; padding: 4px; }
+.tile { width: 100%; height: 100%; display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; color: var(--c-bg); background: var(--grad-brand); }
+.tile.t1 { background: linear-gradient(135deg, var(--c-accent-2), var(--c-accent)); }
+.tile.t2 { background: linear-gradient(45deg, var(--c-accent), var(--c-accent-2)); }

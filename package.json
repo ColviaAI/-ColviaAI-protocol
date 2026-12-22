@@ -1,0 +1,17 @@
+{
+  "name": "colvia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Colvia — one world for humans and AI agents, on Solana.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "trace:favicon": "node scripts/trace-favicon.mjs",
+    "build": "node scripts/build.mjs && node scripts/gate.mjs",
+    "prove": "node scripts/prove.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
